@@ -1,0 +1,14 @@
+CP00 2026-12-19  repo created, source copy of RayofJay disassembly (MIT-0 README), hashes recorded.
+CP01 2026-12-19  cynes (2nd emulator) running; controller bits == game $04 layout (Start $10, Select $20, A $80, B $40).
+  Baselines (stock, stage 1, RAM-assisted tiers): bullet reach 78-96px/16 frames, 3 slots/jeep; grenade reach 76px rec 66f; bazooka reach 80px rec 48f.
+  Test variants (global, not role-gated yet): gun speed $ED4C FA->F9 = +17% reach; grenade $EE15 28->32 = +26% reach, rec 76f; bazooka $EFF1 16->1B = +25% reach, rec 53f.
+  Decisions: no stay/extract choice (user); Select unused; Mechanic = one-hit armor (proposed).
+
+CP03 (2026-12-19): roles complete (Gunner +1px/frame bullet, Mechanic one-hit armor, Demolition longer grenade/bazooka);
+     POW palettes mark specialists; jeep tint replaced by HUD letter G/M/D via spare CHR tile pair (runtime upload through PPU queue).
+     Regression: screens identical to stock for 2400 frames with no role. Monte Carlo (30 seeds x 4, crude bot): Mechanic delays first death; others within noise.
+
+CP04 (2026-12-19): second patch 'No Color Changes' (NOCOLOR=1 build): specialist POWs keep the stock green palette; the role rides in OAM attribute bits 2-3, which the PPU ignores.
+     Normal patch is byte-identical to before (CRC32 A8ADDA29). A recolour of palettes 1/2 was tried and dropped: those palettes are shared with enemy soldiers and vehicles.
+
+2026-12-20 (docs only, patch bytes unchanged): build re-verified from source; HASHES, KNOWN_ISSUES (KI-11..13) and TEST_REPORT updated; repo published. Still a release candidate.

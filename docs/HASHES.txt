@@ -1,0 +1,28 @@
+Source ROM (user supplied, NOT included in repo): Jackal (USA).nes
+size 131088  CRC32 B9950F4D  SHA-256 cef0fe040f4149f2aeddc5706b5d032e5769a55e27cf3fa696e808ff3496598e
+PRG-only 131072  CRC32 1D5B03A5
+Header-standardised (iNES 1.0) CRC32 2E52D091
+
+--- v1.0 release ---
+Patched ROM (headered) CRC32 A8ADDA29 SHA-256 5daac4fc51aa98b43034874d95a8b45a8e9b0b531e821f091d7278dd74f7f93f
+Patched ROM (headerless) CRC32 0C63D6C1
+Jackal_RescueSquad_v1.0.bps CRC32 2144DF1C
+Jackal_RescueSquad_v1.0.ips CRC32 E652AB84
+Jackal_RescueSquad_v1.0_headerless.bps CRC32 2144DF1C
+Jackal_RescueSquad_v1.0_headerless.ips CRC32 5845F28A
+
+--- v1.0 No Color Changes ---
+Patched ROM (headered) CRC32 B1C1E32B SHA-256 0ffc0c3281d68486492658f4ad1720ce325748ce909c4c6302081e9114f508fe
+Patched ROM (headerless) CRC32 150FEFC3
+Jackal_RescueSquad_v1.0_NoColorChanges.ips CRC32 C75E146C
+Jackal_RescueSquad_v1.0_NoColorChanges_headerless.ips CRC32 0A5DC95C
+Jackal_RescueSquad_v1.0_NoColorChanges.bps / _headerless.bps: both CRC32 2144DF1C (BPS files end in their own CRC32, so all BPS hash to the same constant; verified by re-applying)
+
+--- Verification 2026-12-20 (rebuilt from source with asm6f fd03633, WSL gcc) ---
+Source ROM used: the iNES 1.0 header-standardised dump, 131088 bytes, CRC32 2E52D091 (PRG CRC32 1D5B03A5, matches).
+Both variants rebuilt from source; the shipped IPS (headered and headerless) and the headerless BPS reproduce them byte for byte.
+ Normal       PRG CRC32 0C63D6C1 (matches); full file with the iNES 1.0 header: CRC32 3F6A05F5
+ No Color     PRG CRC32 150FEFC3 (matches); full file with the iNES 1.0 header: CRC32 26063CF7
+The headered CRC32s A8ADDA29 and B1C1E32B above belong to the NES 2.0 header dump (CRC32 B9950F4D). That dump was not available on 2026-12-20,
+so those two values were NOT re-verified; the patch only changes PRG bytes, so the header stays whatever your ROM has.
+The headered BPS needs the exact CRC32 B9950F4D source; with a 2E52D091 dump use the IPS (or the headerless BPS on a headerless ROM).

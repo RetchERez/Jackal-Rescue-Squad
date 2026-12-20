@@ -1,0 +1,57 @@
+JACKAL: RESCUE SQUAD v1.0 - TEST REPORT (2026-12-19)
+Emulator used: cynes 0.1.3 only (accurate, headless). NOT tested: real hardware, Mesen/FCEUX/other emulator, real 2-player controller path.
+"Setup-assisted" = game values set directly to reach a state; the game's own code then ran normally.
+
+BUILD
+- Hooks assert stock bytes before patching; PRG CRC32 1D5B03A5 verified. Output ROM size unchanged (131,088 bytes). New code is in unused fixed-bank space.
+- IPS/BPS re-applied to the stock ROM reproduces the tested ROM (CRC32 A8ADDA29). The IPS-applied ROM passed the HUD tests again.
+
+REGRESSION (stock vs patched, no specialist held)  - real play inputs from a fixture
+- Screens identical for 2400 frames.
+
+FEATURES (stage 1 unless noted; role set by RAM write = diagnostic, pickups by real POW objects)
+- Spawn: specialist = last POW of about every other ordinary POW building; role order shifts by stage. PASS (stage 1; counter logic only).
+- Pickup grants role from POW palette; power-up POW and second specialist give nothing extra. PASS
+- Gunner: bullet reach 78 -> 91 px (+17%), cadence unchanged. PASS (1P and 2P)
+- Demolition: grenade reach 76 -> 96 px (recovery 66 -> 76 frames); bazooka 80 -> 100 px (48 -> 53). PASS
+- Mechanic: one-hit armor absorbs one sprite-collision hit (80 invulnerable frames), keeps weapon and passengers; next hit kills. PASS
+- Role clears on death, when last passenger unloads, at level start, new game. PASS
+- HUD letter G/M/D beside the lives counter; follows the player the HUD is showing (switches every 128 frames in 2P); jeep keeps normal colour. PASS
+
+SETUP-ASSISTED FLOW TESTS (stage chosen by setting CurrentLevel at the start of the game's loader)
+- Stages 1-6 load; letter correct for all three roles on every stage background. PASS
+- 1P random-input soak, 4000 frames per stage, roles toggled: no crash, never more than 1 label sprite. PASS
+- 2P soak stages 1, 3, 6 (4000 frames): PASS
+- Stage 1->2 ... 5->6 transitions (boss counter forced to 0): roles and letter state reset, letter works in next stage. PASS (1P and 2P for 2->3)
+- Stage 6 end -> ending screen -> returns to a new game. PASS (no crash; ending visuals not inspected)
+- Death on last life -> game over -> continue (Start): roles cleared, letter works afterwards. PASS
+- Boss objects spawned directly (stages 1-6), with and without Demolition role, 3500 frames each: no crash, boss counters decrease; stage 4 boss kill reached level end. PASS as smoke test only; bosses were not fought in legitimate play.
+- Monte Carlo (30 seeds x 4 conditions, crude random bot, role granted by RAM write): Mechanic delays first death ~580 frames (+/-276); Gunner and Demolition not distinguishable from no role. Not proof of balance.
+
+WAR SAFARI (optional compatibility; hack: Jackal WarSafariAgain V1.0)
+- Rescue Squad code rebuilt on top of War Safari (all hook bytes matched; 150 bytes free left there). All 6 stages load, 600 frames of play each, no crash;
+  HUD letter works for all three roles on every stage. Only these checks; War Safari's own levels/POWs not played, POW colours not reviewed. Use the IPS (not the BPS) on a War Safari ROM.
+
+FOLLOW-UP CHECKS (2026-12-19)
+- Pause/unpause with a role held: letter and glyph intact. PASS
+- Specialist spawn rule on stages 1-6 (building objects placed, pickups emulated): one specialist per two buildings, role order rotates by stage and cycles through all three roles within six buildings. PASS
+- Code audit: the only jeep-death entry is the collision handler the armor hooks (lblJeepDeathByCollision); other JeepState writes are respawn steps. Terrain/water cannot kill. Real enemy hits not individually exercised (forced collision only).
+
+NOT TESTED
+- Legitimate full playthrough (no bot could navigate stage 1 obstacles; no public passwords/level select/save states exist for Jackal).
+- Real hardware; second emulator; real 2P controller input;  
+  helicopter wait with a specialist aboard in real play; tuning feel (difficulty) in real play.
+
+NO COLOR CHANGES VARIANT (2026-12-19, cynes unless noted)
+- Spawn rule on stages 1-6 (t_nocolor_spawn.py): same specialist sequence as the normal patch; palette bits stay 0 (asserted). PASS
+- Pickup by attribute bits 2-3 gives roles 1/2/3; plain and flashing POWs give none (t_nocolor_pick.py). PASS
+- Visual: POWs with attribute bits 2-3 set render green in cynes and jsnes. PASS
+- HUD letter, armor, 2P alternation, game over/continue, 2P soak stages 1/3/6 (t_hud, t_armor, t_flow3). PASS
+- Second emulator (jsnes 1.x, node): normal patch, stages 1-6 load, letter G/M/D for each role, max 1 label sprite, 3000-frame random-input soak per stage, no anomalies. Smoke test only; No Color Changes variant also loaded and rendered in jsnes.
+- Rejected experiment: recolouring sprite palettes 1/2 (magenta/cyan) was clearly visible but also recoloured enemy soldiers and a stage 6 vehicle, so it was dropped.
+
+BUILD VERIFICATION (2026-12-20, no emulation, build/patch only)
+- asm6f (freem/asm6f commit fd03633) built with gcc in WSL; build_patch.py ran for both variants from the iNES 1.0 dump (CRC32 2E52D091): new code 402 / 408 bytes, all hook bytes matched.
+- Normal PRG CRC32 0C63D6C1, No Color PRG CRC32 150FEFC3: match the documented values. IPS (headered, headerless) and headerless BPS reproduce the built ROMs byte for byte. PASS
+- Headered CRC32s A8ADDA29 / B1C1E32B (NES 2.0 header dump): not reproduced, that dump was not available. With the iNES 1.0 header the full files are 3F6A05F5 / 26063CF7.
+- Headered BPS on the 2E52D091 dump: rejected by its source-CRC check (expected, see KI-11).

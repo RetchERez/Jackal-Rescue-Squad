@@ -1,0 +1,8 @@
+*.nes
+*.nl
+*.sav
+*.state
+__pycache__/
+tests/fixtures/
+source/tests/fixtures/
+rom/

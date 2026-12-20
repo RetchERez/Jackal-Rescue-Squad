@@ -1,0 +1,16 @@
+KI-1 Only nes-py (low accuracy) available; Mesen/FCEUX not obtainable here. Second-emulator tests -> user checklist.
+KI-2 Disassembly rebuild is not byte-identical (omits gfx/tables); patches must be built as deltas on the real ROM.
+KI-3 War Safari compat: static check only (no byte overlap); dynamic test pending. Optional.
+KI-4 Role gating, pickup/spawn rule, marker graphics, armor hook: not built yet. Only global tuning bytes tested.
+KI-5 Measurements are single-emulator (cynes), stage 1, 1P. Tiers set via RAM write (diagnostic).
+
+KI-6 HUD role letter: the letter (G/M/D) is drawn with sprite tile $FF, the one 8x16 tile pair no sprite definition uses
+     (CHR $1FE0). Levels 3/5/6 ship a stray X mark there; it is overwritten at runtime. Not yet checked on stages 2-6 in play.
+KI-7 The HUD shows one player at a time (stock behaviour, switches every 128 frames); the letter follows the displayed player.
+KI-8 Role letter sits right of the lives counter (no room below: the lives row is at the bottom of the screen).
+KI-9 Jeep tint was removed (user request); palettes of specialist POWs still differ.
+
+KI-10 Normal patch: gray POW is low contrast on gray roads (stages 3, 6), brown on brown dirt (stage 5) and resembles brown enemy soldiers. Use the HUD letter or the No Color Changes version.
+KI-11 Two header variants of the stock ROM exist (NES 2.0, CRC32 B9950F4D; iNES 1.0, CRC32 2E52D091). The headered BPS only applies to B9950F4D. IPS works on both. Headered patched-ROM CRC32s differ by header (see docs/HASHES.txt).
+KI-12 The headered patched CRC32s A8ADDA29 / B1C1E32B were not re-verified on 2026-12-20 (NES 2.0 dump not at hand); PRG CRC32s were.
+KI-13 Not play-tested by the author of the hack yet; release candidate until confirmed. No real hardware testing.
