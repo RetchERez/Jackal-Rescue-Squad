@@ -1,0 +1,7 @@
+JACKAL: RESCUE SQUAD - CHANGELOG
+
+v1.0 FINAL (2026-12-20)
+ - Specialist POWs (Gunner, Mechanic, Demolition) give a modest bonus while aboard the jeep; HUD letter G/M/D beside the lives counter.
+ - Gunner: bullets +1 px/frame (about +17% reach). Mechanic: one-hit armor, absorbs the first hit that would destroy the jeep (80 invulnerability frames), then is spent; a hit the stock game ignores (invulnerability frames) no longer uses the armor. Demolition: grenade and bazooka fly about 25% farther.
+ - Two patches: normal (brown / gray / red specialist POWs) and No Color Changes (every POW stays green).
+ - IPS and BPS, headered and headerless. New CRC32s are in docs/HASHES.txt.

@@ -1,0 +1,19 @@
+Source ROM (user supplied, NOT included in repo): Jackal (USA).nes
+ iNES 1.0 header dump: 131088 bytes, CRC32 2E52D091 (this is the dump the v1.0 final patches were built from)
+ NES 2.0 header dump (from the earlier handoff): CRC32 B9950F4D, SHA-256 cef0fe040f4149f2aeddc5706b5d032e5769a55e27cf3fa696e808ff3496598e
+ PRG-only 131072 bytes, CRC32 1D5B03A5 (identical in both)
+
+--- v1.0 final (2026-12-20) ---
+Normal
+ Patched ROM, iNES 1.0 header: CRC32 6ED52C41  SHA-256 4a4a56512521f6458e684b603be92a374360b0370d4d3e543a69e7a7c17bb900
+ Patched PRG (headerless):     CRC32 5DDCFF75
+ Jackal_RescueSquad_v1.0.ips CRC32 91CB29A3 | _headerless.ips 8D3750D9 | .bps and _headerless.bps both 2144DF1C
+No Color Changes
+ Patched ROM, iNES 1.0 header: CRC32 3328FDF2  SHA-256 0870a173649ae659f767dad5e6982bc89bd7c7f10aac1178bc8ae005aa20ef8c
+ Patched PRG (headerless):     CRC32 00212EC6
+ _NoColorChanges.ips CRC32 0B18C1C1 | _NoColorChanges_headerless.ips 240C3230 | .bps and _headerless.bps both 2144DF1C
+BPS files end in their own CRC32, so all BPS hash to the same constant. The headered BPS needs the 2E52D091 source; on a NES 2.0 header dump (B9950F4D) use the IPS: the patch only changes PRG, the header stays yours.
+Built from source with asm6f (freem/asm6f commit fd03633); the IPS and BPS were re-applied and reproduce these files byte for byte.
+
+--- history ---
+The first release candidate (same day) had the Mechanic armor consumed by hits that the stock game ignores during invulnerability frames; its CRC32s (PRG 0C63D6C1 normal, 150FEFC3 No Color) are superseded.
