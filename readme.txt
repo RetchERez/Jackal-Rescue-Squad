@@ -32,10 +32,7 @@ KNOWN LIMITATIONS (see docs/KNOWN_ISSUES.txt)
  - War Safari hack: IPS applied on top of it loads all six stages and the letter works; apply with the IPS, not the BPS.
 
 COMPATIBILITY
-Do not combine this patch with other Jackal patches that add code to the end of the last PRG bank ($FDD2-$FFF9) or that change the same
-routines. Jackal Wingman v1.1 (drmDev) is one: its code also starts at $FDD1 and runs to $FF05 and $FF90-$FFE5, so the two overwrite each
-other and the game will not run. Apply only one of them. A combined build would need this patch's code moved elsewhere; none is provided.
-Patches that only change graphics, text or data outside those areas are not affected.
+Not compatible with Jackal Wingman v1.1 (both patches use the same code space). Apply only one of them.
 
 INCLUDED: source/ (new code, build + patch tools; run the build commands below from inside source/), docs/ (changelog, issues, hashes), media/.
 BUILD: needs python3, asm6f, and your own Jackal (USA).nes:   python3 -I tools/build_patch.py "Jackal (USA).nes" out.nes /path/to/asm6f
