@@ -6,3 +6,4 @@ KI-9 Jeep tint was removed (user request); palettes of specialist POWs still dif
 
 KI-10 Normal patch: gray POW is low contrast on gray roads (stages 3, 6), brown on brown dirt (stage 5) and resembles brown enemy soldiers. Use the HUD letter or the No Color Changes version.
 KI-11 Two header variants of the stock ROM exist (NES 2.0, CRC32 B9950F4D; iNES 1.0, CRC32 2E52D091). The headered BPS only applies to 2E52D091; IPS works on both.
+KI-12 Not compatible with Jackal Wingman v1.1 (same free space at $FDD1-$FF05 in the last PRG bank; both patches also hook the jeep sprite routine in bank 1). Apply only one.
